@@ -179,7 +179,6 @@
 
 (fn M.map-indexed [f xs]
   "Apply `f` to `[index value]` pairs of `xs` and return the results.
-  
   [Olical/nfnl]"
   (M.map f (M.kv-pairs xs)))
 
@@ -437,7 +436,8 @@
       result)))
 
 (fn M.contains? [tbl v]
-  "Return true if `tbl` contains `v` (as element for lists or `true` value for sets).
+  "Return true if `tbl` contains `v` (as element for lists or `true` value for
+  sets).
   [Olical/nfnl]"
   (when tbl
     (assert (M.table? tbl) "contains? expects a table")
