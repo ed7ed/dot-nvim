@@ -1,0 +1,44 @@
+(local unpack (or _G.unpack table.unpack))
+
+(fn kv-table? [x]
+  (and (table? x) (not (sequence? x)) (not (list? x)) (not (sym? x))))
+
+(fn compile-rhs [rhs]
+  (if (and (sequence? rhs) (= (. rhs 1) :cmd))
+      (let [cmd (. rhs 2)]
+        (if (= (type cmd) :string)
+            (.. :<cmd> cmd :<cr>)
+            `(.. :<cmd> ,cmd :<cr>)))
+      rhs))
+
+(fn merge-opts [base ...]
+  (let [out (collect [k v (pairs (or base {}))]
+              k
+              v)]
+    (each [_ item (ipairs [...])]
+      (if (kv-table? item)
+          (each [k v (pairs item)]
+            (tset out k v))
+          (tset out :desc item)))
+    out))
+
+(fn compile-binding [base [mode lhs rhs a b]]
+  `(vim.keymap.set ,mode ,lhs ,(compile-rhs rhs) ,(merge-opts base a b)))
+
+;; Usage:
+;;   (map!
+;;     [:n :ZZ [:cmd :xa] "Save all and quit"]
+;;     [:n :<c-c> :<esc>:noh<cr> "Clear search highlight" {:silent true}])
+;;
+;;   (map! {:buffer buf :silent true}
+;;     [:n :gd goto-def! "Goto definition"])
+
+(fn map! [first ...]
+  (let [shared? (kv-table? first)
+        base (when shared? first)
+        specs (if shared? [...] [first ...])
+        forms (icollect [_ spec (ipairs specs)]
+                (compile-binding base spec))]
+    (list (sym :do) (unpack forms))))
+
+{: map!}

@@ -1,0 +1,45 @@
+;;; Core fennel control-flow and timing macros.
+
+(fn time [...]
+  "Evaluate body expressions, print elapsed milliseconds, and return the last result.
+  [Olical/nfnl]"
+  `(let [start# ((. (or vim.uv vim.loop) :hrtime))
+         result# (do
+                   ,...)
+         end# ((. (or vim.uv vim.loop) :hrtime))]
+     (print (.. "Elapsed time: " (/ (- end# start#) 1000000) " msecs"))
+     result#))
+
+(fn conditional-let [branch bindings ...]
+  "Expand a single-binding conditional form using `branch` (`if` or `when`).
+   [Olical/nfnl]"
+  (assert (= 2 (length bindings)) "expected a single binding pair")
+  (let [[bind-expr value-expr] bindings]
+    (if (sym? bind-expr)
+        `(let [,bind-expr ,value-expr]
+           (,branch ,bind-expr ,...))
+        (list? bind-expr)
+        (do
+          (when (= `_ (. bind-expr 1))
+            (tset bind-expr 1 (gensym :bind)))
+          `(let [,bind-expr ,value-expr]
+             (,branch ,(. bind-expr 1) ,...)))
+        (table? bind-expr)
+        `(let [value# ,value-expr
+               ,bind-expr (or value# {})]
+           (,branch value# ,...))
+        (assert false (.. "unknown bind-expr type: " (type bind-expr))))))
+
+(fn if-let [bindings ...]
+  "Bind `bindings` and evaluate the then-branch if truthy, else the optional else-branch.
+  [Olical/nfnl]"
+  (assert (<= (length [...]) 2)
+          "if-let does not support more than two branches")
+  (conditional-let `if bindings ...))
+
+(fn when-let [bindings ...]
+  "Bind `bindings` and evaluate body expressions only when the bound value is truthy.
+   [Olical/nfnl]"
+  (conditional-let `when bindings ...))
+
+{: time : if-let : when-let}
