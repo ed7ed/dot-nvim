@@ -1,7 +1,8 @@
 ;;; Core fennel control-flow and timing macros.
 
 (fn time [...]
-  "Evaluate body expressions, print elapsed milliseconds, and return the last result.
+  "Evaluate body expressions, print elapsed milliseconds, and return the last
+  result.
   [Olical/nfnl]"
   `(let [start# ((. (or vim.uv vim.loop) :hrtime))
          result# (do
@@ -31,14 +32,16 @@
         (assert false (.. "unknown bind-expr type: " (type bind-expr))))))
 
 (fn if-let [bindings ...]
-  "Bind `bindings` and evaluate the then-branch if truthy, else the optional else-branch.
+  "Bind `bindings` and evaluate the then-branch if truthy, else the optional
+  else-branch.
   [Olical/nfnl]"
   (assert (<= (length [...]) 2)
           "if-let does not support more than two branches")
   (conditional-let `if bindings ...))
 
 (fn when-let [bindings ...]
-  "Bind `bindings` and evaluate body expressions only when the bound value is truthy.
+  "Bind `bindings` and evaluate body expressions only when the bound value is
+  truthy.
    [Olical/nfnl]"
   (conditional-let `when bindings ...))
 
