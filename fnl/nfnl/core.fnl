@@ -8,42 +8,42 @@
 
 (fn M.rand [n]
   "Return a random float in [0, n), defaulting `n` to 1.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (* (math.random) (or n 1)))
 
 (fn M.nil? [x]
   "Return true if `x` is nil.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= nil x))
 
 (fn M.number? [x]
   "Return true if `x` is a number.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= :number (type x)))
 
 (fn M.boolean? [x]
   "Return true if `x` is a boolean.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= :boolean (type x)))
 
 (fn M.string? [x]
   "Return true if `x` is a string.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= :string (type x)))
 
 (fn M.table? [x]
   "Return true if `x` is a table.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= :table (type x)))
 
 (fn M.function? [value]
   "Return true if `value` is a function.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= :function (type value)))
 
 (fn M.keys [t]
   "Return a list of all keys in table `t`.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (let [result []]
     (when t
       (each [k _ (pairs t)]
@@ -52,19 +52,19 @@
 
 (fn M.first [xs]
   "Return the first element of `xs`, or nil.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (when xs
     (. xs 1)))
 
 (fn M.second [xs]
   "Return the second element of `xs`, or nil.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (when xs
     (. xs 2)))
 
 (fn M.count [xs]
   "Return the count of elements in `xs`.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (if (M.table? xs)
       (let [maxn (table.maxn xs)]
         (if (= 0 maxn)
@@ -76,17 +76,17 @@
 
 (fn M.empty? [xs]
   "Return true if `xs` is empty or nil.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (= 0 (M.count xs)))
 
 (fn M.sequential? [xs]
   "Return true if `xs` is an empty or 1-indexed sequential table.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (and (M.table? xs) (or (M.empty? xs) (= 1 (M.first (M.keys xs))))))
 
 (fn M.kv-pairs [t]
   "Return a sequence of `[k v]` pairs from table `t`.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (let [result []]
     (when t
       (each [k v (pairs t)]
@@ -95,7 +95,7 @@
 
 (fn M.seq [x]
   "Convert a table or string `x` into a non-empty sequential list, or nil.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (if (M.empty? x) nil (M.sequential? x) x (M.table? x) (M.kv-pairs x)
       (M.string? x) (let [acc []]
                      (for [i 1 (M.count x)]
@@ -105,18 +105,18 @@
 
 (fn M.last [xs]
   "Return the last element of `xs`, or nil.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (when xs
     (. xs (M.count xs))))
 
 (fn M.inc [n]
   "Increment `n` by 1.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (+ n 1))
 
 (fn M.dec [n]
   "Decrement `n` by 1.
- [Olical/nfnl]"
+  [Olical/nfnl]"
   (- n 1))
 
 (fn M.even? [n]

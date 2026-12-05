@@ -76,7 +76,8 @@
         false)))
 
 (fn M.replace [s pat repl]
-  "Replace matches of lua pattern `pat` in `s` with `repl`, returning only the resulting string."
+  "Replace matches of lua pattern `pat` in `s` with `repl`, returning only the
+  resulting string."
   (let [(res) (string.gsub s pat repl)]
     res))
 

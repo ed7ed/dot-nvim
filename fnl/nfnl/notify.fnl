@@ -6,7 +6,8 @@
 (local M (define :nfnl.notify))
 
 (fn notify [level ...]
-  "Format arguments with `core.str` and display a neovim notification at `level`.
+  "Format arguments with `core.str` and display a neovim notification at
+  `level`.
   [Olical/nfnl]"
   (vim.notify (core.str ...) level {}))
 

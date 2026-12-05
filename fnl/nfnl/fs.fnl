@@ -71,7 +71,8 @@
     (core.map #(string.sub $1 dir-len) (M.absglob dir expr))))
 
 (fn M.glob-dir-newer? [a-dir b-dir expr b-dir-path-fn]
-  "Return true if any matching file in `a-dir` is newer than its target in `b-dir`.
+  "Return true if any matching file in `a-dir` is newer than its target in
+  `b-dir`.
    [Olical/nfnl]"
   (var newer? false)
   (each [_ path (ipairs (M.relglob a-dir expr))]
@@ -155,12 +156,14 @@
         (str.join "." mod-parts)))))
 
 (fn M.watch-file! [path callback]
-  "Watch `path` for changes via libuv and invoke `(callback path)` on the main loop."
+  "Watch `path` for changes via libuv and invoke `(callback path)` on the main
+  loop."
   (let [watcher (uv.new_fs_event)
         dir (M.basename path)
         target (M.filename path)]
     (when (and watcher dir target)
-      ;; Watch the parent directory so atomic write-and-rename updates still trigger.
+      ;; Watch the parent directory so atomic write-and-rename updates still
+      ;; trigger.
       (uv.fs_event_start watcher dir {}
                          (fn [err filename]
                            (when (and (not err) (= filename target))
