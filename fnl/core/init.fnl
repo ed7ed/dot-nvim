@@ -28,4 +28,5 @@
                     :plugins.bookmarks
                     :plugins.zk
                     :plugins.multicursor
-                    :plugins.zen-mode])
+                    :plugins.zen-mode
+                    :plugins.paredit])
