@@ -348,7 +348,7 @@
     copy))
 
 (fn M.sort-by [keyfn xs]
-  "Return a sorted copy of `xs` ordered by `(key-fn x)`."
+  "Return a sorted copy of `xs` ordered by `(keyfn x)`."
   (let [copy (M.map M.identity xs)
         k (or keyfn M.identity)]
     (table.sort copy #(< (k $1) (k $2)))
@@ -418,13 +418,13 @@
         (tset result k (f v))))
     result))
 
-(fn M.unique-by [key-fn xs]
-  "Return unique items from `xs` preserving insertion order, keyed by `(key-fn
+(fn M.unique-by [keyfn xs]
+  "Return unique items from `xs` preserving insertion order, keyed by `(keyfn
   x)`."
   (let [seen {}
         result []]
     (M.run! (fn [x]
-              (let [k (key-fn x)]
+              (let [k (keyfn x)]
                 (when (not (M.get seen k))
                   (M.assoc seen k true)
                   (table.insert result x)))) xs)
