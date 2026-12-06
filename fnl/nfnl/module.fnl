@@ -6,8 +6,7 @@
 (local M {})
 
 (fn M.autoload [name]
-  "Return a proxy table that requires `name` lazily on first access.
-   [Olical/nfnl]"
+  "Return a proxy table that requires `name` lazily on first access."
   (let [res {enabled-key true module-key false}]
     (fn ensure []
       (if (. res module-key)
@@ -26,8 +25,7 @@
 
 (fn M.define [mod-name base]
   "Define a reload-safe module table, reusing `package.loaded[mod-name]` when
-  valid.
-  [Olical/nfnl]"
+  valid."
   (let [loaded (. package.loaded mod-name)]
     (if (and (or (= (type loaded) (type base)) (= nil base)) (not= nil loaded)
              (not= :number (type loaded)))

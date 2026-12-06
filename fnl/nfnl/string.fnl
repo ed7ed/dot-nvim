@@ -7,8 +7,7 @@
 (define M :nfnl.string)
 
 (fn M.join [...]
-  "Joins all items in `xs` into a string with optional separator.
-  [Olical/nfnl]"
+  "Joins all items in `xs` into a string with optional separator."
   (let [args [...]
         [sep xs] (if (= 2 (core.count args))
                      args
@@ -26,8 +25,7 @@
     (table.concat result sep)))
 
 (fn M.split [s pat]
-  "Splits `s` into a list of strings matching lua pattern `pat`.
-  [Olical/nfnl]"
+  "Splits `s` into a list of strings matching lua pattern `pat`."
   (let [acc []]
     (var done? false)
     (var index 1)
@@ -43,33 +41,27 @@
     acc))
 
 (fn M.blank? [s]
-  "Returns true if `s` is empty or only whitespace.
-  [Olical/nfnl]"
+  "Returns true if `s` is empty or only whitespace."
   (or (core.empty? s) (not (string.find s "[^%s]"))))
 
 (fn M.triml [s]
-  "Removes whitespace from the left side of string `s`.
-  [Olical/nfnl]"
+  "Removes whitespace from the left side of string `s`."
   (string.gsub s "^%s*(.-)" "%1"))
 
 (fn M.trimr [s]
-  "Removes whitespace from the right side of string `s`.
-  [Olical/nfnl]"
+  "Removes whitespace from the right side of string `s`."
   (string.gsub s "(.-)%s*$" "%1"))
 
 (fn M.trim [s]
-  "Removes whitespace from both ends of string `s`.
-  [Olical/nfnl]"
+  "Removes whitespace from both ends of string `s`."
   (string.gsub s "^%s*(.-)%s*$" "%1"))
 
 (fn M.starts-with? [s prefix]
-  "Returns true if string `s` starts with `prefix`.
-  [Olical/nfnl]"
+  "Returns true if string `s` starts with `prefix`."
   (= prefix (string.sub s 1 (length prefix))))
 
 (fn M.ends-with? [s suffix]
-  "Returns true if string `s` ends with `suffix`.
-  [Olical/nfnl]"
+  "Returns true if string `s` ends with `suffix`."
   (let [suffix-len (length suffix)
         s-len (length s)]
     (if (>= s-len suffix-len)

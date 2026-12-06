@@ -19,8 +19,7 @@
 
 (fn M.get-buf-content-as-string [buf]
   "Return all lines of `buf` (defaulting to current buffer) joined with
-  newlines.
-  [Olical/nfnl]"
+  newlines."
   (or (str.join "\n" (vim.api.nvim_buf_get_lines (or buf 0) 0 -1 false)) ""))
 
 (fn gh [spec]

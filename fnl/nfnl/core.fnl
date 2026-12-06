@@ -8,43 +8,35 @@
 (define M :nfnl.core)
 
 (fn M.rand [n]
-  "Return a random float in [0, n), defaulting `n` to 1.
-  [Olical/nfnl]"
+  "Return a random float in [0, n), defaulting `n` to 1."
   (* (math.random) (or n 1)))
 
 (fn M.nil? [x]
-  "Return true if `x` is nil.
-  [Olical/nfnl]"
+  "Return true if `x` is nil."
   (= nil x))
 
 (fn M.number? [x]
-  "Return true if `x` is a number.
-  [Olical/nfnl]"
+  "Return true if `x` is a number."
   (= :number (type x)))
 
 (fn M.boolean? [x]
-  "Return true if `x` is a boolean.
-  [Olical/nfnl]"
+  "Return true if `x` is a boolean."
   (= :boolean (type x)))
 
 (fn M.string? [x]
-  "Return true if `x` is a string.
-  [Olical/nfnl]"
+  "Return true if `x` is a string."
   (= :string (type x)))
 
 (fn M.table? [x]
-  "Return true if `x` is a table.
-  [Olical/nfnl]"
+  "Return true if `x` is a table."
   (= :table (type x)))
 
 (fn M.function? [value]
-  "Return true if `value` is a function.
-  [Olical/nfnl]"
+  "Return true if `value` is a function."
   (= :function (type value)))
 
 (fn M.keys [t]
-  "Return a list of all keys in table `t`.
-  [Olical/nfnl]"
+  "Return a list of all keys in table `t`."
   (let [result []]
     (when t
       (each [k _ (pairs t)]
@@ -52,20 +44,17 @@
     result))
 
 (fn M.first [xs]
-  "Return the first element of `xs`, or nil.
-  [Olical/nfnl]"
+  "Return the first element of `xs`, or nil."
   (when xs
     (. xs 1)))
 
 (fn M.second [xs]
-  "Return the second element of `xs`, or nil.
-  [Olical/nfnl]"
+  "Return the second element of `xs`, or nil."
   (when xs
     (. xs 2)))
 
 (fn M.count [xs]
-  "Return the count of elements in `xs`.
-  [Olical/nfnl]"
+  "Return the count of elements in `xs`."
   (if (M.table? xs)
       (let [maxn (table.maxn xs)]
         (if (= 0 maxn)
@@ -76,18 +65,15 @@
       (length xs)))
 
 (fn M.empty? [xs]
-  "Return true if `xs` is empty or nil.
-  [Olical/nfnl]"
+  "Return true if `xs` is empty or nil."
   (= 0 (M.count xs)))
 
 (fn M.sequential? [xs]
-  "Return true if `xs` is an empty or 1-indexed sequential table.
-  [Olical/nfnl]"
+  "Return true if `xs` is an empty or 1-indexed sequential table."
   (and (M.table? xs) (or (M.empty? xs) (= 1 (M.first (M.keys xs))))))
 
 (fn M.kv-pairs [t]
-  "Return a sequence of `[k v]` pairs from table `t`.
-  [Olical/nfnl]"
+  "Return a sequence of `[k v]` pairs from table `t`."
   (let [result []]
     (when t
       (each [k v (pairs t)]
@@ -95,8 +81,7 @@
     result))
 
 (fn M.seq [x]
-  "Convert a table or string `x` into a non-empty sequential list, or nil.
-  [Olical/nfnl]"
+  "Convert a table or string `x` into a non-empty sequential list, or nil."
   (if (M.empty? x) nil (M.sequential? x) x (M.table? x) (M.kv-pairs x)
       (M.string? x) (let [acc []]
                      (for [i 1 (M.count x)]
@@ -105,34 +90,28 @@
                        acc)) nil))
 
 (fn M.last [xs]
-  "Return the last element of `xs`, or nil.
-  [Olical/nfnl]"
+  "Return the last element of `xs`, or nil."
   (when xs
     (. xs (M.count xs))))
 
 (fn M.inc [n]
-  "Increment `n` by 1.
-  [Olical/nfnl]"
+  "Increment `n` by 1."
   (+ n 1))
 
 (fn M.dec [n]
-  "Decrement `n` by 1.
-  [Olical/nfnl]"
+  "Decrement `n` by 1."
   (- n 1))
 
 (fn M.even? [n]
-  "Return true if `n` is even.
-  [Olical/nfnl]"
+  "Return true if `n` is even."
   (= (% n 2) 0))
 
 (fn M.odd? [n]
-  "Return true if `n` is odd.
-  [Olical/nfnl]"
+  "Return true if `n` is odd."
   (not (M.even? n)))
 
 (fn M.vals [t]
-  "Return a list of all values in table `t`.
-  [Olical/nfnl]"
+  "Return a list of all values in table `t`."
   (let [result []]
     (when t
       (each [_ v (pairs t)]
@@ -140,8 +119,7 @@
     result))
 
 (fn M.run! [f xs]
-  "Apply `f` to every element of sequential `xs` for side effects.
-  [Olical/nfnl]"
+  "Apply `f` to every element of sequential `xs` for side effects."
   (when xs
     (let [nxs (M.count xs)]
       (when (> nxs 0)
@@ -149,14 +127,12 @@
           (f (. xs i)))))))
 
 (fn M.complement [f]
-  "Return a function that negates the boolean result of `f`.
-  [Olical/nfnl]"
+  "Return a function that negates the boolean result of `f`."
   (fn [...]
     (not (f ...))))
 
 (fn M.filter [f xs]
-  "Return a list of elements in `xs` for which `(f x)` is truthy.
-  [Olical/nfnl]"
+  "Return a list of elements in `xs` for which `(f x)` is truthy."
   (let [result []]
     (M.run! (fn [x]
               (when (f x)
@@ -164,13 +140,11 @@
     result))
 
 (fn M.remove [f xs]
-  "Return a list of elements in `xs` for which `(f x)` is falsy.
-  [Olical/nfnl]"
+  "Return a list of elements in `xs` for which `(f x)` is falsy."
   (M.filter (M.complement f) xs))
 
 (fn M.map [f xs]
-  "Return a list of `(f x)` applied to each element of `xs`.
-  [Olical/nfnl]"
+  "Return a list of `(f x)` applied to each element of `xs`."
   (let [result []]
     (M.run! (fn [x]
               (let [mapped (f x)
@@ -179,8 +153,7 @@
     result))
 
 (fn M.map-indexed [f xs]
-  "Apply `f` to `[index value]` pairs of `xs` and return the results.
-  [Olical/nfnl]"
+  "Apply `f` to `[index value]` pairs of `xs` and return the results."
   (M.map f (M.kv-pairs xs)))
 
 (fn M.keep [f xs]
@@ -193,21 +166,18 @@
     result))
 
 (fn M.identity [x]
-  "Return `x` unchanged.
-  [Olical/nfnl]"
+  "Return `x` unchanged."
   x)
 
 (fn M.reduce [f init xs]
-  "Reduce `xs` with `(f acc x)` starting from `init`.
-  [Olical/nfnl]"
+  "Reduce `xs` with `(f acc x)` starting from `init`."
   (var result init)
   (M.run! (fn [x]
             (set result (f result x))) xs)
   result)
 
 (fn M.some [f xs]
-  "Return the first truthy value returned by `(f x)` for `x` in `xs`.
-  [Olical/nfnl]"
+  "Return the first truthy value returned by `(f x)` for `x` in `xs`."
   (var result nil)
   (var n 1)
   (while (and (M.nil? result) (<= n (M.count xs)))
@@ -218,8 +188,7 @@
   result)
 
 (fn M.butlast [xs]
-  "Return all elements of `xs` except the last.
-  [Olical/nfnl]"
+  "Return all elements of `xs` except the last."
   (let [total (M.count xs)]
     (->> (M.kv-pairs xs)
          (M.filter (fn [[n]]
@@ -227,16 +196,14 @@
          (M.map M.second))))
 
 (fn M.rest [xs]
-  "Return all elements of `xs` except the first.
-  [Olical/nfnl]"
+  "Return all elements of `xs` except the first."
   (->> (M.kv-pairs xs)
        (M.filter (fn [[n]]
                    (not= n 1)))
        (M.map M.second)))
 
 (fn M.concat [...]
-  "Concatenate zero or more sequences into a single list.
-  [Olical/nfnl]"
+  "Concatenate zero or more sequences into a single list."
   (let [result []]
     (M.run! (fn [xs]
               (M.run! (fn [x]
@@ -244,27 +211,23 @@
     result))
 
 (fn M.mapcat [f xs]
-  "Map `f` over `xs` and concatenate the resulting sequences.
-  [Olical/nfnl]"
+  "Map `f` over `xs` and concatenate the resulting sequences."
   (M.concat (unpack (M.map f xs))))
 
 (fn M.pr-str [...]
-  "Serialize values as a single-line fennel string.
-  [Olical/nfnl]"
+  "Serialize values as a single-line fennel string."
   (let [s (table.concat (M.map #(fennel.view $1 {:one-line true}) [...]) " ")]
     (if (or (M.nil? s) (= "" s)) :nil
         s)))
 
 (fn M.str [...]
-  "Concatenate values into a string, formatting non-strings with `pr-str`.
-  [Olical/nfnl]"
+  "Concatenate values into a string, formatting non-strings with `pr-str`."
   (->> [...]
        (M.map #(if (M.string? $1) $1 (M.pr-str $1)))
        (M.reduce #(.. $1 $2) "")))
 
 (fn M.println [...]
-  "Print values separated by spaces via `print`.
-  [Olical/nfnl]"
+  "Print values separated by spaces via `print`."
   (->> [...]
        (M.map #(if (M.string? $1) $1 (M.pr-str $1)))
        (M.map-indexed (fn [[i s]]
@@ -273,13 +236,11 @@
        print))
 
 (fn M.pr [...]
-  "Print values serialized with `pr-str`.
-  [Olical/nfnl]"
+  "Print values serialized with `pr-str`."
   (M.println (M.pr-str ...)))
 
 (fn M.slurp [path]
-  "Read and return the entire contents of file `path`, or nil on failure.
-  [Olical/nfnl]"
+  "Read and return the entire contents of file `path`, or nil on failure."
   (when path
     (case (io.open path :r)
       (nil _msg) nil
@@ -288,8 +249,7 @@
           content))))
 
 (fn M.get [t k d]
-  "Return value at key `k` in table `t`, or default `d` if missing.
-  [Olical/nfnl]"
+  "Return value at key `k` in table `t`, or default `d` if missing."
   (let [res (when (M.table? t)
               (let [val (. t k)]
                 (when (not (M.nil? val))
@@ -297,8 +257,7 @@
     (if (M.nil? res) d res)))
 
 (fn M.spit [path content opts]
-  "Write `content` to `path` (supports `{:append true}`).
-  [Olical/nfnl]"
+  "Write `content` to `path` (supports `{:append true}`)."
   (when path
     (case (io.open path (if (M.get opts :append) :a :w))
       (nil msg) (error (.. "Could not open file: " msg))
@@ -308,8 +267,7 @@
           nil))))
 
 (fn M.merge! [base ...]
-  "Mutate `base` in-place by merging keys from subsequent tables.
-  [Olical/nfnl]"
+  "Mutate `base` in-place by merging keys from subsequent tables."
   (M.reduce (fn [acc m]
               (when m
                 (each [k v (pairs m)]
@@ -317,13 +275,11 @@
               acc) (or base {}) [...]))
 
 (fn M.merge [...]
-  "Return a new table merging keys from all given tables left to right.
-  [Olical/nfnl]"
+  "Return a new table merging keys from all given tables left to right."
   (M.merge! {} ...))
 
 (fn M.select-keys [t ks]
-  "Return a new table containing only keys `ks` from `t`.
-  [Olical/nfnl]"
+  "Return a new table containing only keys `ks` from `t`."
   (if (and t ks)
       (M.reduce (fn [acc k]
                   (when k
@@ -332,16 +288,14 @@
       {}))
 
 (fn M.get-in [t ks d]
-  "Return nested value at key path `ks` in `t`, or default `d` if missing.
-  [Olical/nfnl]"
+  "Return nested value at key path `ks` in `t`, or default `d` if missing."
   (let [res (M.reduce (fn [acc k]
                         (when (M.table? acc)
                           (M.get acc k))) t ks)]
     (if (M.nil? res) d res)))
 
 (fn M.assoc [t ...]
-  "Associate key-value pairs onto `t` in-place and return `t`.
-  [Olical/nfnl]"
+  "Associate key-value pairs onto `t` in-place and return `t`."
   (let [[k v & xs] [...]
         rem (M.count xs)
         t0 (or t {})]
@@ -355,8 +309,7 @@
     t0))
 
 (fn M.assoc-in [t ks v]
-  "Set nested key path `ks` in `t` to `v` in-place, creating tables as needed.
-  [Olical/nfnl]"
+  "Set nested key path `ks` in `t` to `v` in-place, creating tables as needed."
   (let [path (M.butlast ks)
         final (M.last ks)
         t0 (or t {})]
@@ -369,32 +322,27 @@
     t0))
 
 (fn M.update [t k f]
-  "Update key `k` in `t` in-place by applying `f` to its current value.
-  [Olical/nfnl]"
+  "Update key `k` in `t` in-place by applying `f` to its current value."
   (M.assoc t k (f (M.get t k))))
 
 (fn M.update-in [t ks f]
-  "Update nested key path `ks` in `t` in-place with `(f old-val)`.
-  [Olical/nfnl]"
+  "Update nested key path `ks` in `t` in-place with `(f old-val)`."
   (M.assoc-in t ks (f (M.get-in t ks))))
 
 (fn M.constantly [v]
-  "Return a function that always returns `v`.
-  [Olical/nfnl]"
+  "Return a function that always returns `v`."
   (fn []
     v))
 
 (fn M.distinct [xs]
-  "Return a list of unique elements from `xs` (unordered).
-  [Olical/nfnl]"
+  "Return a list of unique elements from `xs` (unordered)."
   (-> (M.reduce (fn [acc x]
                   (tset acc x true)
                   acc) {} xs)
       M.keys))
 
 (fn M.sort [xs]
-  "Return a sorted copy of sequential table `xs`.
-  [Olical/nfnl]"
+  "Return a sorted copy of sequential table `xs`."
   (let [copy (M.map M.identity xs)]
     (table.sort copy)
     copy))
@@ -407,16 +355,14 @@
     copy))
 
 (fn M.clear-table! [t]
-  "Remove all keys from table `t` in-place.
-  [Olical/nfnl]"
+  "Remove all keys from table `t` in-place."
   (when t
     (each [k _ (pairs t)]
       (tset t k nil)))
   nil)
 
 (fn M.take-while [f xs]
-  "Return leading elements of `xs` while `(f x)` is truthy.
-  [Olical/nfnl]"
+  "Return leading elements of `xs` while `(f x)` is truthy."
   (let [xs0 (M.seq xs)]
     (when xs0
       (let [acc []]
@@ -429,8 +375,7 @@
         acc))))
 
 (fn M.drop-while [f xs]
-  "Drop leading elements of `xs` while `(f x)` is truthy and return the rest.
-  [Olical/nfnl]"
+  "Drop leading elements of `xs` while `(f x)` is truthy and return the rest."
   (let [xs0 (M.seq xs)]
     (when xs0
       (let [acc []]
@@ -443,8 +388,7 @@
         acc))))
 
 (fn M.->set [tbl]
-  "Convert sequence `tbl` into a lookup table mapping values to `true`.
-  [Olical/nfnl]"
+  "Convert sequence `tbl` into a lookup table mapping values to `true`."
   (when tbl
     (assert (M.table? tbl) "Table required as input to ->set.")
     (let [result {}]
@@ -454,8 +398,7 @@
 
 (fn M.contains? [tbl v]
   "Return true if `tbl` contains `v` (as element for lists or `true` value for
-  sets).
-  [Olical/nfnl]"
+  sets)."
   (when tbl
     (assert (M.table? tbl) "contains? expects a table")
     (if (M.sequential? tbl)
