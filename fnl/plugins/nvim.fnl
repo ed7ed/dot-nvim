@@ -3,9 +3,10 @@
 
 (local core (autoload :nfnl.core))
 (local nfs (autoload :nfnl.fs))
-(local str (autoload :nfnl.string))
-(local nvim (autoload :nfnl.nvim))
 (local notify (autoload :nfnl.notify))
+(local nvim (autoload :nfnl.nvim))
+(local str (autoload :nfnl.string))
+(local ts (autoload :nfnl.ts))
 
 (define M :plugins.nvim)
 
@@ -104,12 +105,12 @@
                 (pcall vim.fn.chdir root)))))
 
 (fn top-h1? [lnum]
-  (if-let [tree (nvim.ts-tree 0 :markdown true)]
+  (if-let [tree (ts.tree 0 :markdown true)]
           (let [root (tree:root)
                 row (- lnum 1)
                 start (root:named_descendant_for_range row 0 row 0)]
             (if-let [heading
-                     (nvim.ts-find-ancestor start #(= ($1:type) :atx_heading))]
+                     (ts.find-ancestor start #(= ($1:type) :atx_heading))]
                     (let [marker (heading:named_child 0)
                           section (heading:parent)]
                       (and marker (= (marker:type) :atx_h1_marker) section

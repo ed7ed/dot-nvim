@@ -8,6 +8,7 @@
 (local notify (autoload :nfnl.notify))
 (local fennel (autoload :fennel))
 (local hotpot (autoload :hotpot.api))
+(local ts (autoload :nfnl.ts))
 
 (define M :plugins.hotpot)
 
@@ -65,7 +66,7 @@
         node)))
 
 (fn current-form-node []
-  (nvim.ts-tree 0 :fennel)
+  (ts.tree 0 :fennel)
   (when-let [start (vim.treesitter.get_node {:bufnr 0})]
             (fn walk [node]
               (when (and node (not= (node:type) :program)
