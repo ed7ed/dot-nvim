@@ -183,6 +183,15 @@
   [Olical/nfnl]"
   (M.map f (M.kv-pairs xs)))
 
+(fn M.keep [f xs]
+  "Return a list of non-nil results of `(f x)` for each `x` in `xs`."
+  (let [result []]
+    (M.run! (fn [x]
+              (let [val (f x)]
+                (when (not (M.nil? val))
+                  (tset result (+ (length result) 1) val)))) xs)
+    result))
+
 (fn M.identity [x]
   "Return `x` unchanged.
   [Olical/nfnl]"
@@ -388,6 +397,13 @@
   [Olical/nfnl]"
   (let [copy (M.map M.identity xs)]
     (table.sort copy)
+    copy))
+
+(fn M.sort-by [keyfn xs]
+  "Return a sorted copy of `xs` ordered by `(key-fn x)`."
+  (let [copy (M.map M.identity xs)
+        k (or keyfn M.identity)]
+    (table.sort copy #(< (k $1) (k $2)))
     copy))
 
 (fn M.clear-table! [t]
