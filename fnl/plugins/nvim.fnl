@@ -126,12 +126,15 @@
                 [[:BufEnter :LspAttach] {:callback chdir-project-root!}]
                 [:FileType {:pattern :help :callback #(vim.cmd.wincmd :L)}]
                 [:FileType
-                 {:pattern [:fennel :lua :nix :json :jsonc :javascript]
+                 {:pattern [:lua :nix :json :jsonc :javascript]
                   :callback #(core.merge! vim.opt_local
                                           {:textwidth 100
                                            :tabstop 2
                                            :shiftwidth 2
                                            :softtabstop 2})}]
+                [:FileType
+                 {:pattern :fennel
+                  :callback #(core.merge! vim.opt_local {:textwidth 80})}]
                 [:FileType
                  {:pattern :markdown
                   :callback #(core.merge! vim.opt_local
