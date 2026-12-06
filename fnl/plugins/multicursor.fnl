@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local mc (autoload :multicursor-nvim))
 
-(local M (define :plugins.multicursor))
+(define M :plugins.multicursor)
 
 (nvim.pack! [:jake-stewart/multicursor.nvim])
 

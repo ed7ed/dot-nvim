@@ -1,13 +1,13 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local str (autoload :nfnl.string))
 (local nfs (autoload :nfnl.fs))
 (local nvim (autoload :nfnl.nvim))
 (local notify (autoload :nfnl.notify))
 
-(local M (define :plugins.elixir))
+(define M :plugins.elixir)
 
 (local rules [["(.*)/test/(.*)_test%.exs$" "%1/lib/%2.ex"]
               ["(.*)/lib/(.*)%.ex$" "%1/test/%2_test.exs"]])

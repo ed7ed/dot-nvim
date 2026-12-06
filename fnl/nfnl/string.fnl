@@ -1,9 +1,10 @@
 ;;; String helpers.
 
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local core (autoload :nfnl.core))
 
-(local M (define :nfnl.string))
+(define M :nfnl.string)
 
 (fn M.join [...]
   "Joins all items in `xs` into a string with optional separator.

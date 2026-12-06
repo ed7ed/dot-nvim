@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local smart-splits (autoload :smart-splits))
 
-(local M (define :plugins.smart-splits))
+(define M :plugins.smart-splits)
 
 (nvim.pack! [:adriankarlen/smart-splits-backend-herdr
              :smart-splits-nvim/backend-tmux

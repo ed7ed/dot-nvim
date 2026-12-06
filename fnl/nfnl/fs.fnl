@@ -1,13 +1,14 @@
 ;;; Filesystem and path helpers.
 
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local core (autoload :nfnl.core))
 (local str (autoload :nfnl.string))
 (local vim _G.vim)
 (local jit _G.jit)
 (local uv (or vim.uv vim.loop))
 
-(local M (define :nfnl.fs))
+(define M :nfnl.fs)
 
 (fn M.basename [path]
   "Return parent directory of `path` (`:h`).

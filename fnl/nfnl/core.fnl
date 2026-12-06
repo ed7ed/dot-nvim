@@ -1,10 +1,11 @@
 ;;; Clojure-inspired core standard library.
 
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local fennel (autoload :fennel))
 (local unpack (or _G.unpack table.unpack))
 
-(local M (define :nfnl.core))
+(define M :nfnl.core)
 
 (fn M.rand [n]
   "Return a random float in [0, n), defaulting `n` to 1.

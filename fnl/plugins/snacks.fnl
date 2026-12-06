@@ -1,11 +1,11 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local nvim (autoload :nfnl.nvim))
 (local snacks (autoload :snacks))
 
-(local M (define :plugins.snacks))
+(define M :plugins.snacks)
 
 (nvim.pack! [:folke/snacks.nvim])
 

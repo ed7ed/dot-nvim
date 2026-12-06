@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local grug-far (autoload :grug-far))
 
-(local M (define :plugins.grug-far))
+(define M :plugins.grug-far)
 
 (nvim.pack! [:MagicDuck/grug-far.nvim])
 

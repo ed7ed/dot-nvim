@@ -1,7 +1,6 @@
 (import-macros {: map!} :macros.keymap)
-(import-macros {: when-let} :nfnl.macros)
+(import-macros {: autoload : define : when-let} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local str (autoload :nfnl.string))
 (local nfs (autoload :nfnl.fs))
@@ -10,7 +9,7 @@
 (local fennel (autoload :fennel))
 (local hotpot (autoload :hotpot.api))
 
-(local M (define :plugins.hotpot))
+(define M :plugins.hotpot)
 
 (local form-types (core.->set [:list
                                :table

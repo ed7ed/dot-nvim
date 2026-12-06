@@ -1,4 +1,5 @@
-(local {: autoload} (require :nfnl.module))
+(import-macros {: autoload} :nfnl.macros)
+
 (local core (autoload :nfnl.core))
 
 (core.run! require [:plugins.nvim

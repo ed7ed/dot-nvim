@@ -1,13 +1,13 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local str (autoload :nfnl.string))
 (local nfs (autoload :nfnl.fs))
 (local nvim (autoload :nfnl.nvim))
 (local unpack (or _G.unpack table.unpack))
 
-(local M (define :plugins.lsp))
+(define M :plugins.lsp)
 
 (nvim.pack! [:neovim/nvim-lspconfig])
 

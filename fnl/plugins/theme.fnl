@@ -1,13 +1,14 @@
 ;;; Live reload theme watcher.
 
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local core (autoload :nfnl.core))
 (local nfs (autoload :nfnl.fs))
 (local nvim (autoload :nfnl.nvim))
 (local catppuccin (autoload :catppuccin))
 (local tokyonight (autoload :tokyonight))
 
-(local M (define :plugins.theme))
+(define M :plugins.theme)
 
 (nvim.pack! [:catppuccin/nvim :folke/tokyonight.nvim])
 

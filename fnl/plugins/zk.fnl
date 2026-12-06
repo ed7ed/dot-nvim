@@ -1,6 +1,6 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local str (autoload :nfnl.string))
 (local nfs (autoload :nfnl.fs))
 (local nvim (autoload :nfnl.nvim))
@@ -8,7 +8,7 @@
 (local zk (autoload :zk))
 (local snacks (autoload :snacks))
 
-(local M (define :plugins.zk))
+(define M :plugins.zk)
 
 (nvim.pack! [:zk-org/zk-nvim])
 

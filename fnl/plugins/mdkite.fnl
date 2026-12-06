@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local mdkite (autoload :mdkite))
 
-(local M (define :plugins.mdkite))
+(define M :plugins.mdkite)
 
 (nvim.pack! [:selimacerbas/kitehost.nvim :selimacerbas/mdkite.nvim])
 

@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local noice (autoload :noice))
 
-(local M (define :plugins.noice))
+(define M :plugins.noice)
 
 (nvim.pack! [:MunifTanjim/nui.nvim :folke/noice.nvim])
 

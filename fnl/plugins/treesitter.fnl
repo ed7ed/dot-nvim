@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local treesitter (autoload :nvim-treesitter))
 
-(local M (define :plugins.treesitter))
+(define M :plugins.treesitter)
 
 (nvim.pack! [:nvim-treesitter/nvim-treesitter])
 

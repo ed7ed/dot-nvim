@@ -1,7 +1,8 @@
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local nvim (autoload :nfnl.nvim))
 
-(local M (define :plugins.misc))
+(define M :plugins.misc)
 
 (nvim.pack! [:benoror/gpg.nvim :kylechui/nvim-surround])
 

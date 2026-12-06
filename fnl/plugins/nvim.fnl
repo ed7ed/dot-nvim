@@ -1,14 +1,13 @@
 (import-macros {: map!} :macros.keymap)
-(import-macros {: if-let : when-let} :nfnl.macros)
+(import-macros {: autoload : define : if-let : when-let} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local nfs (autoload :nfnl.fs))
 (local str (autoload :nfnl.string))
 (local nvim (autoload :nfnl.nvim))
 (local notify (autoload :nfnl.notify))
 
-(local M (define :plugins.nvim))
+(define M :plugins.nvim)
 
 (core.merge! vim.g {:mapleader " " :maplocalleader "\\"})
 

@@ -1,11 +1,11 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local notify (autoload :nfnl.notify))
 (local conform (autoload :conform))
 
-(local M (define :plugins.conform))
+(define M :plugins.conform)
 
 (nvim.pack! [:stevearc/conform.nvim])
 

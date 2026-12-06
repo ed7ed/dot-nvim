@@ -1,9 +1,10 @@
 ;;; Neovim notification helpers.
 
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local core (autoload :nfnl.core))
 
-(local M (define :nfnl.notify))
+(define M :nfnl.notify)
 
 (fn notify [level ...]
   "Format arguments with `core.str` and display a neovim notification at

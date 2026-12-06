@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local flash (autoload :flash))
 
-(local M (define :plugins.flash))
+(define M :plugins.flash)
 
 (nvim.pack! [:folke/flash.nvim])
 

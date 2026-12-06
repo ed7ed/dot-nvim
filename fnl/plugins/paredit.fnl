@@ -1,8 +1,9 @@
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local nvim (autoload :nfnl.nvim))
 (local paredit (autoload :nvim-paredit))
 
-(local M (define :plugins.paredit))
+(define M :plugins.paredit)
 
 (nvim.pack! [:julienvincent/nvim-paredit])
 

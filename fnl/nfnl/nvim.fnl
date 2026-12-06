@@ -1,23 +1,21 @@
 ;;; Neovim editor, buffer, window, and process helpers.
 
 (import-macros {: map!} :macros.keymap)
-(import-macros {: when-let} :nfnl.macros)
+(import-macros {: autoload : define : when-let} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local str (autoload :nfnl.string))
 (local nfs (autoload :nfnl.fs))
 (local notify (autoload :nfnl.notify))
 
-(local M (define :nfnl.nvim))
-
-(set M.root-markers [:.git
-                     :flsproject.fnl
-                     :mix.exs
-                     :go.mod
-                     :package.json
-                     :Makefile
-                     :pubspec.yaml])
+(define M :nfnl.nvim
+  {:root-markers [:.git
+                  :flsproject.fnl
+                  :mix.exs
+                  :go.mod
+                  :package.json
+                  :Makefile
+                  :pubspec.yaml]})
 
 (fn M.get-buf-content-as-string [buf]
   "Return all lines of `buf` (defaulting to current buffer) joined with

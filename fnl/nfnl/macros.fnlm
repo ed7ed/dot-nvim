@@ -1,4 +1,23 @@
-;;; Core fennel control-flow and timing macros.
+;;; Core fennel control-flow, module, and timing macros.
+
+(local nvim? (rawget table :nvim))
+
+(fn autoload [name]
+  "Lazily require `name` on first access in Neovim; expand to `require` in
+  fennel-ls for static analysis."
+  (if nvim?
+      `((. (require :nfnl.module) :autoload) ,name)
+      `(require ,name)))
+
+(fn define [binding mod-name ?base]
+  "Bind `binding` to a reload-safe module table in Neovim; expand to a table
+  literal binding in fennel-ls for static analysis."
+  (if nvim?
+      (if (= nil ?base)
+          `(local ,binding ((. (require :nfnl.module) :define) ,mod-name))
+          `(local ,binding
+                  ((. (require :nfnl.module) :define) ,mod-name ,?base)))
+      `(local ,binding ,(or ?base {}))))
 
 (fn time [...]
   "Evaluate body expressions, print elapsed milliseconds, and return the last
@@ -45,4 +64,4 @@
    [Olical/nfnl]"
   (conditional-let `when bindings ...))
 
-{: time : if-let : when-let}
+{: autoload : define : time : if-let : when-let}

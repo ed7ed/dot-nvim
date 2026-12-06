@@ -31,7 +31,11 @@
   (let [loaded (. package.loaded mod-name)]
     (if (and (or (= (type loaded) (type base)) (= nil base)) (not= nil loaded)
              (not= :number (type loaded)))
-        loaded
+        (do
+          (when (= :table (type base))
+            (each [k v (pairs base)]
+              (tset loaded k v)))
+          loaded)
         (or base {}))))
 
 M

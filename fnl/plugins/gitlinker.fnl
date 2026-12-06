@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local gitlinker (autoload :gitlinker))
 
-(local M (define :plugins.gitlinker))
+(define M :plugins.gitlinker)
 
 (nvim.pack! [:nvim-lua/plenary.nvim :linrongbin16/gitlinker.nvim])
 

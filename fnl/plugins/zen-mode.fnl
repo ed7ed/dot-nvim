@@ -1,9 +1,9 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local snacks (autoload :snacks))
 
-(local M (define :plugins.zen-mode))
+(define M :plugins.zen-mode)
 
 (local zen-opts {:toggles {}
                  :win {:width #(math.max (. vim.bo $1.buf :textwidth) 80)

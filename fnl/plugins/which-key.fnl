@@ -1,8 +1,9 @@
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local nvim (autoload :nfnl.nvim))
 (local which-key (autoload :which-key))
 
-(local M (define :plugins.which-key))
+(define M :plugins.which-key)
 
 (nvim.pack! [:folke/which-key.nvim])
 

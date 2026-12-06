@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local toggleterm (autoload :toggleterm))
 
-(local M (define :plugins.toggleterm))
+(define M :plugins.toggleterm)
 
 (nvim.pack! [:akinsho/toggleterm.nvim])
 

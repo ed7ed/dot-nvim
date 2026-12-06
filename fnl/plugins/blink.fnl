@@ -1,8 +1,9 @@
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local nvim (autoload :nfnl.nvim))
 (local blink (autoload :blink.cmp))
 
-(local M (define :plugins.blink))
+(define M :plugins.blink)
 
 (nvim.pack! [:saghen/blink.lib :mgalliou/blink-cmp-tmux :saghen/blink.cmp])
 

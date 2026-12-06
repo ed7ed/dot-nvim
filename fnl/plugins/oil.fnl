@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local oil (autoload :oil))
 
-(local M (define :plugins.oil))
+(define M :plugins.oil)
 
 (nvim.pack! [:stevearc/oil.nvim])
 

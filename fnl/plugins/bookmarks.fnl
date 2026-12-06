@@ -1,7 +1,6 @@
 (import-macros {: map!} :macros.keymap)
-(import-macros {: if-let} :nfnl.macros)
+(import-macros {: autoload : define : if-let} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local core (autoload :nfnl.core))
 (local nfs (autoload :nfnl.fs))
 (local nvim (autoload :nfnl.nvim))
@@ -13,7 +12,7 @@
 (local tree (autoload :bookmarks.tree.operate))
 (local snacks (autoload :snacks))
 
-(local M (define :plugins.bookmarks))
+(define M :plugins.bookmarks)
 
 (nvim.pack! [:kkharji/sqlite.lua :LintaoAmons/bookmarks.nvim])
 

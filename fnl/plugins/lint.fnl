@@ -1,11 +1,12 @@
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local core (autoload :nfnl.core))
 (local str (autoload :nfnl.string))
 (local nvim (autoload :nfnl.nvim))
 
 (local lint (autoload :lint))
 
-(local M (define :plugins.lint))
+(define M :plugins.lint)
 
 (nvim.pack! [:mfussenegger/nvim-lint])
 

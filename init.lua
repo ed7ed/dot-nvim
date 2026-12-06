@@ -7,5 +7,6 @@ vim.pack.add({
   },
 })
 
+rawset(table, "nvim", true)
 require("hotpot")
 require("core")

@@ -1,10 +1,10 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local nvim (autoload :nfnl.nvim))
 (local yanky (autoload :yanky))
 
-(local M (define :plugins.yanky))
+(define M :plugins.yanky)
 
 (nvim.pack! [:gbprod/yanky.nvim])
 

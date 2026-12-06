@@ -1,9 +1,10 @@
-(local {: autoload : define} (require :nfnl.module))
+(import-macros {: autoload : define} :nfnl.macros)
+
 (local nvim (autoload :nfnl.nvim))
 (local autopairs (autoload :nvim-autopairs))
 (local conds (autoload :nvim-autopairs.conds))
 
-(local M (define :plugins.autopairs))
+(define M :plugins.autopairs)
 
 (nvim.pack! [:windwp/nvim-autopairs])
 

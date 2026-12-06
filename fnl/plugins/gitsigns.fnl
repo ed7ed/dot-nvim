@@ -1,11 +1,11 @@
 (import-macros {: map!} :macros.keymap)
+(import-macros {: autoload : define} :nfnl.macros)
 
-(local {: autoload : define} (require :nfnl.module))
 (local str (autoload :nfnl.string))
 (local nvim (autoload :nfnl.nvim))
 (local gs (autoload :gitsigns))
 
-(local M (define :plugins.gitsigns))
+(define M :plugins.gitsigns)
 
 (nvim.pack! [:lewis6991/gitsigns.nvim])
 
