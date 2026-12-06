@@ -1,4 +1,4 @@
-# `ed7ed` neovim dotfiles
+# Neovim dotfiles
 
 Written in fennel, powered by [hotpot.nvim]() and [nfnl](https://github.com/Olical/nfnl) core lib.
 
