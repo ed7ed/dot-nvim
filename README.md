@@ -2,7 +2,9 @@
 
 Written in fennel, powered by [hotpot.nvim]() and [nfnl](https://github.com/Olical/nfnl) core lib.
 
-![Tokyo Night Theme](./assets/nvim-tokyo-night.png)
+![1. Tokyo Night Theme](./assets/nvim-tokyo-night1.png)
+
+![2. Tokyo Night Theme](./assets/nvim-tokyo-night2.png)
 
 
 # References
