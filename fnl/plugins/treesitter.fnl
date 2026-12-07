@@ -11,6 +11,7 @@
 (treesitter.install [:bash
                      :c
                      :commonlisp
+                     :cpp
                      :css
                      :dart
                      :diff
