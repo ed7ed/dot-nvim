@@ -7,6 +7,6 @@
 
 (nvim.pack! [:nvim-tree/nvim-web-devicons :nvim-lualine/lualine.nvim])
 
-(lualine.setup)
+(lualine.setup {:sections {:lualine_y [:lsp_status]}})
 
 M
