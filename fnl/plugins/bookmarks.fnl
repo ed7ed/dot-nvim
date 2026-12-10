@@ -14,25 +14,8 @@
 
 (define M :plugins.bookmarks)
 
-(nvim.pack! [:kkharji/sqlite.lua :LintaoAmons/bookmarks.nvim])
-
-;; Load plugin/bookmarks.lua first so it doesn't reset
-;; vim.g.bookmarks_config after init.
-(vim.cmd "runtime! plugin/bookmarks.lua")
-
-(set sign.place_sign #(vim.fn.sign_place $1 :BookmarksNvim :BookmarksNvimSign
-                                         $2 {:lnum $1}))
-
-(bookmarks.setup {:signs {:mark {:icon "󰎚" :color "" :line_bg ""}}
-                  :picker {:picker_backend :snacks}})
-
-(service.set_active_list 0)
-
 (fn M.apply-highlights! []
   (nvim.set-highlights! {:BookmarksNvimSign {:link :DiagnosticSignWarn}}))
-
-(M.apply-highlights!)
-(nvim.augroup! :bookmarks [[:ColorScheme {:callback M.apply-highlights!}]])
 
 (fn format-bookmark [max-name {: text : file : pos}]
   (let [width (vim.fn.strdisplaywidth text)
@@ -73,8 +56,6 @@
                                                  :mode [:i :n]
                                                  :desc "Delete bookmark"}}}}})))
 
-(set picker-mod.pick_bookmark M.pick-bookmark!)
-
 (fn M.delete-bookmark! []
   (if-let [bm (service.find_bookmark_by_location)]
           (do
@@ -83,8 +64,23 @@
             (pcall tree.refresh))
           (notify.warn "No bookmark on current line")))
 
-(map! [[:n :v] :<leader>oo [:cmd :BookmarksMark] "Toggle bookmark"]
-      [[:n :v] :<leader>oa [:cmd :BookmarksGoto] "List all bookmarks"]
-      [[:n :v] :<leader>od M.delete-bookmark! "Delete bookmark"])
+(nvim.pack! [:kkharji/sqlite.lua])
+
+(when (pcall require :sqlite.defs)
+  (nvim.pack! [:LintaoAmons/bookmarks.nvim])
+  ;; Load plugin/bookmarks.lua first so it doesn't reset
+  ;; vim.g.bookmarks_config after init.
+  (vim.cmd "runtime! plugin/bookmarks.lua")
+  (set sign.place_sign #(vim.fn.sign_place $1 :BookmarksNvim :BookmarksNvimSign
+                                           $2 {:lnum $1}))
+  (bookmarks.setup {:signs {:mark {:icon "󰎚" :color "" :line_bg ""}}
+                    :picker {:picker_backend :snacks}})
+  (service.set_active_list 0)
+  (M.apply-highlights!)
+  (nvim.augroup! :bookmarks [[:ColorScheme {:callback M.apply-highlights!}]])
+  (set picker-mod.pick_bookmark M.pick-bookmark!)
+  (map! [[:n :v] :<leader>oo [:cmd :BookmarksMark] "Toggle bookmark"]
+        [[:n :v] :<leader>oa [:cmd :BookmarksGoto] "List all bookmarks"]
+        [[:n :v] :<leader>od M.delete-bookmark! "Delete bookmark"]))
 
 M
