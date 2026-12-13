@@ -48,10 +48,7 @@
                     :wrap true
                     :writebackup false})
 
-(set vim.o.formatoptions (-> vim.o.formatoptions
-                             (str.replace :t "")
-                             (str.replace :c "")))
-
+(vim.opt.formatoptions:remove [:t :c])
 (vim.opt.guicursor:append ["t:blinkon0"])
 
 (fn M.open-selection! []
@@ -124,6 +121,9 @@
 (nvim.augroup! :nvim-core
                [[:BufReadPost {:pattern "*" :callback restore-cursor!}]
                 [[:BufEnter :LspAttach] {:callback chdir-project-root!}]
+                [:FileType
+                 {:pattern "*"
+                  :callback #(vim.opt_local.formatoptions:remove [:t :c])}]
                 [:FileType {:pattern :help :callback #(vim.cmd.wincmd :L)}]
                 [:FileType
                  {:pattern [:lua :nix :json :jsonc :javascript]
