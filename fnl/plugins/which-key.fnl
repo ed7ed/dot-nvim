@@ -7,6 +7,11 @@
 
 (nvim.pack! [:folke/which-key.nvim])
 
-(which-key.setup {:preset :helix :win {:padding [1 2]}})
+(which-key.setup {:preset :helix
+                  :triggers [{1 :<auto> :mode :nso}
+                             {1 :<leader> :mode :x}
+                             {1 :g :mode :x}
+                             {1 :z :mode :x}]
+                  :win {:padding [1 2]}})
 
 M

@@ -30,4 +30,5 @@
                     :plugins.zk
                     :plugins.multicursor
                     :plugins.zen-mode
-                    :plugins.paredit])
+                    :plugins.paredit
+                    :plugins.wayland-primary])
