@@ -99,7 +99,8 @@
   (when (and (nvim.normal-buf? buf) (nvim.buf-path buf))
     (when-let [root (nvim.project-root buf)]
               (when (not= root (vim.fn.getcwd))
-                (pcall vim.fn.chdir root)))))
+                (pcall vim.fn.chdir root))))
+  nil)
 
 (fn top-h1? [lnum]
   (if-let [tree (ts.tree 0 :markdown true)]
